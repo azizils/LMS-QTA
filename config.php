@@ -1,7 +1,26 @@
 <?php
-const DB_HOST = '127.0.0.1';
-const DB_NAME = 'db_qta';
-const DB_USER = 'root';
-const DB_PASS = '';
-const APP_NAME = 'LMS Bimbel QTA';
+$env = static function (string $key, string $default): string {
+    $value = getenv($key);
+    if ($value !== false && $value !== '') {
+        return $value;
+    }
+
+    if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+        return (string) $_ENV[$key];
+    }
+
+    if (isset($_SERVER[$key]) && $_SERVER[$key] !== '') {
+        return (string) $_SERVER[$key];
+    }
+
+    return $default;
+};
+
+define('DB_HOST', $env('DB_HOST', '127.0.0.1'));
+define('DB_PORT', $env('DB_PORT', '3306'));
+define('DB_NAME', $env('DB_NAME', 'db_qta'));
+define('DB_USER', $env('DB_USER', 'root'));
+define('DB_PASS', $env('DB_PASS', ''));
+define('APP_NAME', $env('APP_NAME', 'LMS Bimbel QTA'));
+
 date_default_timezone_set('Asia/Jakarta');
