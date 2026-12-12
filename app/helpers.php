@@ -13,7 +13,9 @@ function db(): PDO {
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
-            PDO::MYSQL_ATTR_INIT_COMMAND => "SET SESSION sql_mode=''",
+            // sql_mode kosong (seperti sebelumnya) + samakan zona waktu MySQL (NOW()) dengan PHP,
+            // supaya timer pengerjaan dan kode absen tidak meleset (server MySQL biasanya UTC).
+            PDO::MYSQL_ATTR_INIT_COMMAND => "SET SESSION sql_mode='', time_zone='" . (new DateTime('now'))->format('P') . "'",
         ]
     );
 }
